@@ -1,0 +1,225 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+button:not(.setting-btn, .checked, .toggle-btn, .end-btn:disabled):active {
+  border-top: none;
+  position: relative;
+  top: -1px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  align-items: center;
+  padding: 10px;
+  border-radius: 0 0 10px 10px;
+}
+.setting-btn {
+  padding: 5px 20px;
+  background-color: transparent;
+  transition: color 0.3s ease;
+}
+.setting-btn:hover {
+  color: red;
+}
+body {
+  background-color: #ba4949;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 83vh;
+}
+
+#center-container {
+  padding: 20px;
+  width: 415px;
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgb(100, 42, 42);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease;
+  gap: 16px;
+}
+
+#timer {
+  font-weight: bold;
+  font-size: xx-large;
+}
+.selector {
+  padding: 5px 10px;
+  background-color: rgb(186, 73, 73);
+  color: white;
+  font-weight: bold;
+  font-size: large;
+  border-radius: 5px;
+  box-shadow: 0 0 5px gray;
+  border-top: 2px solid red;
+}
+.checked {
+  background-color: rgb(100, 42, 42);
+  border-top: none;
+  position: relative;
+  top: -1px;
+  cursor: no-drop;
+}
+
+.start-btn {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border-top: 2px solid white;
+}
+
+.end-btn {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border-top: 2px solid #66fff2;
+  background-color: #03dbc9;
+}
+
+.end-btn:disabled {
+  border-top: none;
+  cursor: no-drop;
+}
+
+/* Settings Modal */
+#settings {
+  background-color: #ff0000;
+  position: absolute;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  border-radius: 5px;
+  box-shadow: 0 0 10px blueviolet;
+  padding: 20px;
+  color: white;
+}
+.title-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #c60000;
+  padding: 5px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+.timer-settings {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.timer-settings div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background-color: #be0000;
+  padding: 10px;
+  border-radius: 5px;
+}
+.title-settings {
+  font-size: x-large;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.save-settings,
+.cancel-settings {
+  margin-top: 10px;
+  border-radius: 5px;
+  padding: 5px 10px;
+  background-color: #fff;
+  border-top: 2px solid #dadada;
+}
+
+label:not(.timer-settings label) {
+  margin-bottom: 5px;
+}
+
+.toggle-btn {
+  width: 50px;
+  height: 24px;
+  border-radius: 30px;
+  background-color: #fff;
+  position: relative;
+  padding-top: 10px;
+}
+.toggle-btn::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  background-color: rgb(0, 0, 0);
+  border-radius: 50%;
+}
+
+.number-input {
+  width: 50px;
+  border: none;
+  border-radius: 2px;
+  outline: 2px solid red;
+  transition: box-shadow 0.3s ease, outline 0.3s ease;
+  padding-left: 2px;
+}
+.number-input:hover {
+  box-shadow: 0 0 10px rgb(156, 133, 0);
+}
+.number-input:focus {
+  outline: 2px solid rgb(207, 0, 0);
+}
+
+.btns-container {
+  display: flex;
+  gap: 10px;
+}
+
+.settgins-btn-container {
+  display: flex;
+  gap: 5px;
+}
+.settgins-btn-container button {
+  width: 100%;
+}
+
+/* Footer */
+.footer-container {
+  background-color: #c60000;
+  border-radius: 8px;
+  padding: 10px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 0 10px blue;
+}
+.footer-container button,
+.title-header button {
+  padding: 5px 10px;
+  border-radius: 5px;
+  background-color: rgb(153, 0, 0);
+  border-top: 2px solid red;
+  color: white;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.info-Dev {
+  color: rgb(22, 22, 22);
+  direction: rtl;
+  margin-top: 5px;
+}

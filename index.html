@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer🍅</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+  </head>
+  <body>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      button {
+        border: none;
+        cursor: pointer;
+      }
+
+      button:not(
+          .setting-btn,
+          .checked,
+          .toggle-btn,
+          .end-btn:disabled
+        ):active {
+        border-top: none;
+        position: relative;
+        top: -1px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        background-color: #fff;
+        align-items: center;
+        padding: 10px;
+        border-radius: 0 0 10px 10px;
+      }
+      .setting-btn {
+        padding: 5px 20px;
+        background-color: transparent;
+        transition: color 0.3s ease;
+      }
+      .setting-btn:hover {
+        color: red;
+      }
+      body {
+        background-color: #ba4949;
+        font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+        transition: background-color 0.3s ease;
+      }
+
+      main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 83vh;
+      }
+
+      #center-container {
+        padding: 20px;
+        width: 415px;
+        background-color: #e0e0e0;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgb(100, 42, 42);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.3s ease;
+        gap: 16px;
+      }
+
+      #timer {
+        font-weight: bold;
+        font-size: xx-large;
+      }
+      .selector {
+        padding: 5px 10px;
+        background-color: rgb(186, 73, 73);
+        color: white;
+        font-weight: bold;
+        font-size: large;
+        border-radius: 5px;
+        box-shadow: 0 0 5px gray;
+        border-top: 2px solid red;
+      }
+      .checked {
+        background-color: rgb(100, 42, 42);
+        border-top: none;
+        position: relative;
+        top: -1px;
+        cursor: no-drop;
+      }
+
+      .start-btn {
+        padding: 10px 20px;
+        border-radius: 5px;
+        border-top: 2px solid white;
+      }
+
+      .end-btn {
+        padding: 10px 20px;
+        border-radius: 5px;
+        border-top: 2px solid #66fff2;
+        background-color: #03dbc9;
+      }
+
+      .end-btn:disabled {
+        border-top: none;
+        cursor: no-drop;
+      }
+
+      /* Settings Modal */
+      #settings {
+        background-color: #ff0000;
+        position: absolute;
+        z-index: 1;
+        display: none;
+        flex-direction: column;
+        border-radius: 5px;
+        box-shadow: 0 0 10px blueviolet;
+        padding: 20px;
+        color: white;
+      }
+      .title-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #c60000;
+        padding: 5px;
+        border-radius: 5px;
+        margin-bottom: 5px;
+      }
+      .timer-settings {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+      .timer-settings div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        background-color: #be0000;
+        padding: 10px;
+        border-radius: 5px;
+      }
+      .title-settings {
+        font-size: x-large;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .save-settings,
+      .cancel-settings {
+        margin-top: 10px;
+        border-radius: 5px;
+        padding: 5px 10px;
+        background-color: #fff;
+        border-top: 2px solid #dadada;
+      }
+
+      label:not(.timer-settings label) {
+        margin-bottom: 5px;
+      }
+
+      .toggle-btn {
+        width: 50px;
+        height: 24px;
+        border-radius: 30px;
+        background-color: #fff;
+        position: relative;
+        padding-top: 10px;
+      }
+      .toggle-btn::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 20px;
+        height: 20px;
+        background-color: rgb(0, 0, 0);
+        border-radius: 50%;
+      }
+
+      .number-input {
+        width: 50px;
+        border: none;
+        border-radius: 2px;
+        outline: 2px solid red;
+        transition: box-shadow 0.3s ease, outline 0.3s ease;
+        padding-left: 2px;
+      }
+      .number-input:hover {
+        box-shadow: 0 0 10px rgb(156, 133, 0);
+      }
+      .number-input:focus {
+        outline: 2px solid rgb(207, 0, 0);
+      }
+
+      .btns-container {
+        display: flex;
+        gap: 10px;
+      }
+
+      .settgins-btn-container {
+        display: flex;
+        gap: 5px;
+      }
+      .settgins-btn-container button {
+        width: 100%;
+      }
+
+      /* Footer */
+      .footer-container {
+        background-color: #c60000;
+        border-radius: 8px;
+        padding: 10px;
+        color: white;
+        font-weight: bold;
+        text-shadow: 0 0 10px blue;
+      }
+      .footer-container button,
+      .title-header button {
+        padding: 5px 10px;
+        border-radius: 5px;
+        background-color: rgb(153, 0, 0);
+        border-top: 2px solid red;
+        color: white;
+        font-weight: bold;
+        margin-top: 5px;
+      }
+
+      .info-Dev {
+        color: rgb(22, 22, 22);
+        direction: rtl;
+        margin-top: 5px;
+      }
+    </style>
+    <header>
+      <h1>Pomodoro Timer🍅</h1>
+      <button data-btn="setting-btn" class="setting-btn">
+        <span class="material-symbols-outlined"> settings </span>
+      </button>
+    </header>
+
+    <!-- Center Box -->
+    <main>
+      <!-- Settings Modal -->
+      <form id="settings">
+        <div class="title-header">
+          <p class="title-settings">Time (minutes)</p>
+          <button data-btn="clean-settings">R</button>
+        </div>
+
+        <div class="timer-settings">
+          <div>
+            <label for="pomodoroT"> Pomodoro </label>
+            <input
+              type="number"
+              id="pomodoroT"
+              class="number-input"
+              max="999"
+              min="1"
+            />
+          </div>
+          <div>
+            <label for="shortT"> Short Barke </label
+            ><input
+              type="number"
+              id="shortT"
+              class="number-input"
+              max="999"
+              min="1"
+            />
+          </div>
+          <div>
+            <label for="longT"> Long Barke </label
+            ><input
+              type="number"
+              id="longT"
+              class="number-input"
+              max="999"
+              min="1"
+            />
+          </div>
+        </div>
+        <label for="brakeA">
+          <input type="checkbox" id="brakeA" />
+          Auto Start Brake
+        </label>
+        <label for="pomodoroA">
+          <input type="checkbox" id="pomodoroA" />
+          Auto Start Pomodoro
+        </label>
+        <label for="interval-long">
+          <input
+            type="number"
+            id="interval-long"
+            class="number-input"
+            max="999"
+            min="2"
+          />
+          Long Brake Interval
+        </label>
+        <div class="settgins-btn-container">
+          <button data-btn="save-settings" class="save-settings">Save</button>
+          <button data-btn="cancel-settings" class="cancel-settings">
+            Cancle
+          </button>
+        </div>
+        <p class="info-Dev">المطور: <strong>{مصطفى حمدي}</strong></p>
+      </form>
+      <div id="center-container">
+        <div class="heade-container">
+          <button
+            data-btn="pomodoro"
+            id="pomodoro"
+            class="selector checked"
+            disabled
+          >
+            Pomodoro
+          </button>
+          <button data-btn="shortB" id="shortB" class="selector">
+            Short Brake
+          </button>
+          <button data-btn="longB" id="longB" class="selector">
+            Long Brake
+          </button>
+        </div>
+        <p id="timer">0:0</p>
+        <div class="btns-container">
+          <button class="start-btn" data-btn="start-btn">Start</button>
+          <button class="end-btn" data-btn="end-btn" disabled>End</button>
+        </div>
+        <div class="footer-container">
+          <p id="workT">Work Times: 0</p>
+          <p id="shortBT">Short Brake Times: 0</p>
+          <p id="longBT">Long Brake Times: 0</p>
+          <button data-btn="clean-progress">R</button>
+        </div>
+      </div>
+    </main>
+  </body>
+  <script>
+    const timerElement = document.getElementById("timer");
+    const centerConteiner = document.getElementById("center-container");
+    const body = document.querySelector("body");
+    const pomodoro = document.getElementById("pomodoro");
+    const shortBrake = document.getElementById("shortB");
+    const longBrake = document.getElementById("longB");
+    const settingsForm = document.getElementById("settings");
+    const pomodoroTimer = document.getElementById("pomodoroT");
+    const shortTimer = document.getElementById("shortT");
+    const longTimer = document.getElementById("longT");
+    const autoBrake = document.getElementById("brakeA");
+    const autoPomodoro = document.getElementById("pomodoroA");
+    const intervalLong = document.getElementById("interval-long");
+    const startBtn = document.querySelector(".start-btn");
+    const endBtn = document.querySelector(".end-btn");
+    const workT = document.getElementById("workT");
+    const shortBT = document.getElementById("shortBT");
+    const longBT = document.getElementById("longBT");
+
+    let SETTINGS = "";
+    let PROGRESS = "";
+
+    let sec = 0;
+    let min = 25;
+    let IntervalID = "";
+    let lapTime = 1;
+    let isPomodoro = true;
+    let isLongBrake = false;
+    let isrunning = false;
+
+    // كائن لحفظ التقدم
+    class Progress {
+      constructor(workTimes, BrakeTimesS, BrakeTimesL) {
+        this.workTimes = workTimes;
+        this.BrakeTimesS = BrakeTimesS;
+        this.BrakeTimesL = BrakeTimesL;
+      }
+    }
+
+    class ProgressManagement {
+      constructor() {
+        this.defultProgress = new Progress("0", "0", "0"); // تصفير التقدم
+        PROGRESS = this.loadProgress();
+        this.updateUI();
+      }
+
+      loadProgress() {
+        return (
+          JSON.parse(localStorage.getItem("progress")) || this.defultProgress
+        );
+      }
+
+      updateUI() {
+        PROGRESS = this.loadProgress();
+        workT.innerText = "Work Times: " + PROGRESS.workTimes;
+        shortBT.innerText = "Short Brake Times: " + PROGRESS.BrakeTimesS;
+        longBT.innerText = "Long Brake Times: " + PROGRESS.BrakeTimesL;
+      }
+
+      updateProgress() {
+        const newProgress = new Progress(
+          PROGRESS.workTimes,
+          PROGRESS.BrakeTimesS,
+          PROGRESS.BrakeTimesL
+        );
+        localStorage.setItem("progress", JSON.stringify(newProgress));
+      }
+
+      progressCleaner() {
+        if (!confirm("Are you sure to reset your progress😯")) return;
+        localStorage.setItem("progress", JSON.stringify(this.defultProgress));
+        this.updateUI();
+      }
+    }
+    // كائن لحفظ الأعدادات
+    class Settings {
+      constructor(
+        pomodoroT,
+        shortT,
+        longT,
+        autoBrake,
+        autoPomodoro,
+        intervalLong
+      ) {
+        this.pomodoroT = pomodoroT;
+        this.shortT = shortT;
+        this.longT = longT;
+        this.autoBrake = autoBrake;
+        this.autoPomodoro = autoPomodoro;
+        this.intervalLong = intervalLong;
+      }
+    }
+
+    class SettingsManagement {
+      constructor() {
+        this.defultSettings = new Settings(25, 5, 15, true, true, 3);
+        SETTINGS = this.loadSettings();
+        min = SETTINGS.pomodoroT;
+        // تحديث قيم المدخلات في Modal الأعدادات
+        pomodoroTimer.value = SETTINGS.pomodoroT;
+        shortTimer.value = SETTINGS.shortT;
+        longTimer.value = SETTINGS.longT;
+        autoBrake.checked = SETTINGS.autoBrake;
+        autoPomodoro.checked = SETTINGS.autoPomodoro;
+        intervalLong.value = SETTINGS.intervalLong;
+        timerElement.innerText = SETTINGS.pomodoroT + ":0";
+      }
+
+      saveSettings() {
+        const newSettings = new Settings(
+          pomodoroTimer.value,
+          shortTimer.value,
+          longTimer.value,
+          autoBrake.checked,
+          autoPomodoro.checked,
+          intervalLong.value
+        );
+
+        localStorage.setItem("settings", JSON.stringify(newSettings));
+      }
+      loadSettings() {
+        return (
+          JSON.parse(localStorage.getItem("settings")) || this.defultSettings
+        );
+      }
+      settingsCleaner() {
+        if (!confirm("Are you sure to reset your Settings🛠")) return;
+        localStorage.setItem("settings", JSON.stringify(this.defultSettings));
+      }
+    }
+
+    // كائن المؤقت المسؤل الكبير
+    class Timer {
+      constructor(ui, progress) {
+        this.ui = ui;
+        this.progress = progress;
+      }
+      startTimer() {
+        startBtn.innerText = "Pause";
+        endBtn.disabled = false;
+        centerConteiner.style.backgroundColor = "#e0e0e0";
+        isrunning = true;
+
+        IntervalID = setInterval(() => {
+          if (min == 0 && sec == 0) {
+            // عند انتهاء المؤقت
+            this.endTimer();
+            return;
+          }
+          if (sec == 0) {
+            // عند وصول الثواني ل0 يقل الدقائق
+            min--;
+            sec = 60;
+          }
+          sec--;
+          timerElement.innerText = `${min}:${sec}`; // تحديث الواجهه
+        }, 1000);
+      }
+
+      endTimer() {
+        sec = 0;
+        isrunning = true;
+
+        if (isPomodoro) {
+          PROGRESS.workTimes++; // يتم اضافة 1 للتقدم في الPomodoro
+          if (lapTime == SETTINGS.intervalLong) {
+            // اذا وصل لعدد معين من العمل يأخذ استراحه طويله
+            this.ui.openTab(SETTINGS.longT, "#497ebaff", longBrake);
+            lapTime = 1;
+            this.notification("Long Brake", "Time to take Long Brake💤");
+          } else {
+            this.ui.openTab(SETTINGS.shortT, "#49bab4ff", shortBrake);
+            lapTime++;
+            this.notification("Short Brake", "Time to take Short Brake🌊");
+          }
+        } else {
+          isLongBrake ? PROGRESS.BrakeTimesL++ : PROGRESS.BrakeTimesS++;
+          this.ui.openTab(SETTINGS.pomodoroT, "#ba4949", pomodoro);
+          this.notification("Let's Gooo", "Time to Work🍅");
+        }
+
+        // تحديث مربع التقدم
+        this.progress.updateProgress();
+        this.progress.updateUI();
+
+        // اذا كان مفعل التشغيل التلقائي في ال|Brake | Pomodoro
+        if (
+          (!SETTINGS.autoBrake && !isPomodoro) ||
+          (!SETTINGS.autoPomodoro && isPomodoro)
+        ) {
+          this.pauseTimer();
+          isrunning = false;
+        }
+      }
+
+      pauseTimer() {
+        startBtn.innerText = "Start";
+        endBtn.disabled = true;
+        clearInterval(IntervalID); // اغلاق المؤقت الحالي
+      }
+
+      notification(title, bodyMessage) {
+        Notification.requestPermission().then((permisson) => {
+          if (permisson === "granted") {
+            // بعد طلب السماح من الأشعارات
+            new Notification(title, {
+              body: bodyMessage,
+            });
+          }
+        });
+      }
+    }
+
+    class UI {
+      constructor(timer, settings, progress) {
+        this.timer = timer;
+        this.settings = settings;
+        this.progress = progress;
+        this.initClicks();
+      }
+      openTab(minutes, bg, selectedElement) {
+        min = minutes; // فتح اي Tab بعد انتهاء الوقت او الضغط على ازرار التنقل
+        body.style.backgroundColor = bg;
+        timerElement.innerText = `${min}:${sec}`;
+        [longBrake, shortBrake, pomodoro].map((e) => {
+          e.className = "selector";
+          e.disabled = false;
+        });
+        selectedElement == pomodoro
+          ? (isPomodoro = true)
+          : (isPomodoro = false);
+        selectedElement == longBrake
+          ? (isLongBrake = true)
+          : (isLongBrake = false);
+        selectedElement.className = "selector checked";
+        selectedElement.disabled = true;
+      }
+      initClicks() {
+        // تهيئة الضغطات
+        body.addEventListener("click", (e) => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          const data = btn.dataset.btn;
+          if (data == "save-settings") {
+            this.settings.saveSettings();
+          } else if (data == "clean-settings") {
+            this.settings.settingsCleaner();
+          } else if (data == "pomodoro" && !isrunning) {
+            this.openTab(SETTINGS.pomodoroT, "#ba4949", pomodoro);
+          } else if (data == "shortB" && !isrunning) {
+            this.openTab(SETTINGS.shortT, "#49bab4ff", shortBrake);
+          } else if (data == "longB" && !isrunning) {
+            this.openTab(SETTINGS.longT, "#497ebaff", longBrake);
+          } else if (data == "clean-progress") {
+            this.progress.progressCleaner();
+          } else if (data == "start-btn") {
+            if (startBtn.textContent == "Pause") {
+              this.timer.pauseTimer();
+              centerConteiner.style.backgroundColor = "#1c91ff";
+              return;
+            }
+            this.timer.startTimer();
+          } else if (data == "end-btn") {
+            if (!confirm("Are You Sure To End Your Task")) return;
+            this.timer.endTimer();
+          } else if (data == "setting-btn") {
+            settingsForm.style.display = "flex";
+          } else {
+            settingsForm.style.display = "none";
+          }
+        });
+      }
+    }
+
+    // Start Point
+    document.addEventListener("DOMContentLoaded", () => {
+      const settings = new SettingsManagement();
+      const progress = new ProgressManagement();
+      const ui = new UI(null, settings, progress);
+      const timer = new Timer(ui, progress);
+      ui.timer = timer;
+    });
+  </script>
+</html>
